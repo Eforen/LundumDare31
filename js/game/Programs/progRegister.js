@@ -41,7 +41,7 @@ var progRegister = function(computer){
             }
         },
         reg: function(){
-            $.ajax("http://ld.ubersoftech.com/LD31/api/reg.php?username="+this.username+"&password="+this.password+"&pa="+this.password2, {
+            $.ajax("/api/reg?username="+encodeURIComponent(this.username)+"&password="+encodeURIComponent(this.password)+"&pa="+encodeURIComponent(this.password2), {
                 context:this,
                 success: function(data) {
                     this.comp.term.clear();

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>JackIn Jam</title>
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script type="text/javascript" src="js/phaser.js"></script>
+    <script type="text/javascript" src="js/game/DisplayAdapter.js"></script>
+    <script type="text/javascript" src="js/game/TerminalDrivers/TermTypeout.js"></script>
+    <script type="text/javascript" src="js/game/TerminalDriver.js"></script>
+    <script type="text/javascript" src="js/game/Programs/progBoot.js"></script>
+    <script type="text/javascript" src="js/game/Programs/progLogin.js"></script>
+    <script type="text/javascript" src="js/game/Programs/progRegister.js"></script>
+    <script type="text/javascript" src="js/game/Programs/progCMD.js"></script>
+    <script type="text/javascript" src="js/game/Programs/progHack.js"></script>
+    <script type="text/javascript" src="js/game/Programs/progStartMenu.js"></script>
+    <script type="text/javascript" src="js/game/Computer.js"></script>
+    <style type="text/css">
+        body {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<script type="text/javascript">
+
+    var game = new Phaser.Game(800, 600, Phaser.AUTO, '', { preload: preload, create: create, update: update });
+    var comp;
+
+    var ScreenArea = {w:650, h:315}
+    var DefaultConsoleSettings = {Size:14, w:79, h:23}
+    var BigConsoleSettings = {Size:27, w:49, h:11}
+
+    function preload() {
+        game.load.image('GameMask', 'assets/GameAreaMid.png');
+        game.load.image('MonitorCover', 'assets/GameAreaTop.png');
+    }
+
+    var text;
+    var cursors;
+
+    var keySpace, keyPlus, keyMinus;
+
+    var crp;
+
+    function boop(){
+    }
+
+    function create() {
+        this.comp = new Computer(this.game);
+        this.game.add.sprite(0, 0, 'GameMask');
+        this.game.add.sprite(0, 0, 'MonitorCover');
+
+        this.game.input.keyboard.addCallbacks(this, inputRAW, null, wtfinput);
+
+        game.input.keyboard.addKeyCapture([Phaser.Keyboard.BACKSPACE,Phaser.Keyboard.SPACEBAR,Phaser.Keyboard.ENTER]);
+        this.keyPlus = game.input.keyboard.addKey(Phaser.Keyboard.NUMPAD_ADD);
+        this.keyMinus = game.input.keyboard.addKey(Phaser.Keyboard.NUMPAD_SUBTRACT);
+    }
+
+    var lastMove= "zomgwtf", movetime = 1;
+
+    var first =true;
+
+    function inputRAW(event){
+        if(event.keyCode == Phaser.Keyboard.BACKSPACE) {
+            this.comp.input("\b");
+        }
+        if(event.keyCode == Phaser.Keyboard.ENTER) {
+            this.comp.input("\r");
+        }
+	    if(event.keyCode == Phaser.Keyboard.SPACEBAR) {
+		    this.comp.input(" ");
+	    }
+    }
+
+    function wtfinput(char){
+        this.comp.input(char);
+    }
+
+    function update() {
+        if(first){
+            first=false;
+        }
+        if(lastMove=="zomgwtf") lastMove=game.time.now;
+
+        this.comp.tick();
+
+        if(this.keyPlus.isDown) {
+            text.fontSize=BigConsoleSettings.Size;
+        }else if(this.keyMinus.isDown){
+            text.fontSize=DefaultConsoleSettings.Size;
+        }
+    }
+
+</script>
+
+</body>
+</html>

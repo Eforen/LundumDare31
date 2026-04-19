@@ -23,7 +23,7 @@ var progHack = function(computer){
         tick: function(){
         },
         hack: function(){
-            $.ajax("http://ld.ubersoftech.com/LD31/api/hack.php", {
+            $.ajax("/api/hack", {
                 context:this,
                 success: function(data) {
                     //this.comp.term.write(data);
